@@ -1,0 +1,3 @@
+{"key":"A","annotations":[{"kind":"image","text":"四件雨衣挂在木架上"},{"kind":"entity","text":"XXL"},{"kind":"entity","text":"XL"},{"kind":"relation","text":"黄雨衣挂在两件绿雨衣之间"},{"kind":"entity","text":"M"},{"kind":"entity","text":"XL"}]}
+{"key":"B","annotations":[{"kind":"image","text":"窗边晾着四双手套"},{"kind":"entity","text":" M"},{"kind":"entity","text":"M"},{"kind":"entity","text":"xl"},{"kind":"entity","text":"XL"},{"kind":"relation","text":"条纹手套在红手套左边"}]}
+{"key":"C","annotations":[{"kind":"image","text":"两顶帽子叠在一起"},{"kind":"entity","text":"童款M"},{"kind":"entity","text":"XL加厚"},{"kind":"relation","text":"白帽压着蓝帽"},{"kind":"composition","text":"XL"}]}

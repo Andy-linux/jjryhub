@@ -1,0 +1,57 @@
+/* Pilot ledger and account views share the studio dialog. */
+.site dialog.walletDialog{width:min(548px,94vw);max-height:min(92dvh,880px);padding:0 26px 24px;overscroll-behavior:contain;font-size:14px;font-variant-numeric:tabular-nums}
+.walletDialog>.bar{position:sticky;top:0;padding:16px 0 12px;margin:0;background:#202123;z-index:1}
+.walletDialog #modalTitle{font-size:20px}
+.walletDialog #errors:not(:empty){margin-top:12px}
+.walletDialog button{min-height:40px;border-radius:8px;padding-inline:14px;white-space:nowrap}
+.walletDialog #dismiss{width:40px;padding:0;margin-right:-8px}
+.walletDialog .outline{border-color:#505153}
+.walletDialog .primary{color:#251508}
+.walletDialog .primary:hover:not(:disabled){background:#ffc495}
+.walletDialog :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wkPage{line-height:1.55;overflow-wrap:anywhere}
+.wkPage p{margin:0 0 15px;font-size:14px;line-height:1.75;color:var(--soft)}
+.wkPage small{display:block;color:var(--muted);font-size:12.5px}
+.wkPage h3{font-size:15px;margin:14px 0}
+.wkPage b{font-weight:570}
+.wkPage :is(input,select){border:1px solid #4a4b4c;background:#151617;border-radius:8px;color:var(--fg);font:inherit;min-height:43px;padding:8px 12px}
+.wkPage input{margin:7px 0 16px}
+.wkPage select{flex:1}
+.wkPage label[for=wkLimit]{margin:22px 0 7px}
+.wkPage .wkWarm{color:var(--accent)}
+.wkPage :is(.wkNote,.wkGood){color:var(--green)}
+.wkPage .wkWarn{color:var(--red)}
+.wkPage .wkDanger{background:var(--red);color:#231414;font-weight:600}
+.wkPage .wkDanger:hover:not(:disabled){color:#231414;background:#ffb5ab}
+.wkRow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wkRow>*{min-width:0}
+.wkRow>button,.wkRow>span{flex:none}
+.wkSummary{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;padding:20px;background:linear-gradient(110deg,#342920,#1a1a1b 76%);border:1px solid #4a4038;border-radius:12px}
+.wkSummary>div{display:flex;flex-direction:column;justify-content:space-between}
+.wkSummary strong{font-size:24px;line-height:1.25;font-weight:570;letter-spacing:-.5px;margin-top:6px}
+.wkSummary>div:first-child :is(small,strong){color:var(--accent)}
+.wkSummary>div:first-child strong{font-size:29px}
+.wkRules{background:#191a1b;border-radius:10px;padding:12px 16px;font-size:13px;margin:4px 0 7px}
+.wkRules .wkRow{margin:3px 0}
+.wkRules p{font-size:12.5px;margin:10px 0 0;color:var(--muted)}
+.wkEntry,.wkUser,.wkStatus{border-top:1px solid #363739;padding:12px 0}
+:is(.wkEntry,.wkUser) small{margin-top:3px}
+.wkEntry span{display:inline-block;font-size:12px;color:var(--muted);margin-left:10px}
+.wkAmount{text-align:right;flex:none}
+.wkUser .wkRow{justify-content:start;gap:10px;font-size:15px}
+.wkUser span{font-size:12px}
+.wkList{margin-top:8px}
+.wkStatus{margin-top:22px;padding:15px 0 0;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.wkPage .wkReview{padding:16px;background:#191a1b;border-radius:9px;margin-bottom:24px;color:var(--fg)}
+#wkCode{font-family:var(--mono);color:var(--accent)}
+@media(max-width:560px){
+  .site dialog.walletDialog{padding:0 16px 20px}
+  .walletDialog>.bar{padding:10px 0}
+  .walletDialog button{min-height:44px;padding-inline:12px}
+  .wkSummary{padding:14px 12px;gap:8px}
+  .wkSummary strong{font-size:19px}
+  .wkSummary>div:first-child strong{font-size:23px}
+  .wkRules{padding:10px 12px}
+  .wkPage :is(input,select){font-size:16px}
+  .wkEntry small,.wkUser small{font-size:12px}
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>JJRY Hub · 暗房</title><link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/chat.css"><script src="/studio.js" defer></script><link rel="stylesheet" href="/media.css"><script src="/media.js" defer></script><!--SITE--><script src="/chat.js" defer></script>
+</head><body>
+<header>
+ <button id="home" class="brand" aria-label="打开素材集"><i></i>JJRY<span>HUB</span></button>
+ <nav><button id="chatTab" data-icon="agent">对话</button><button id="libraryTab" data-icon="grid">图库</button><button id="graphTab" data-icon="flow">Graph</button></nav>
+ <div class="search" data-icon="search"><input id="q" type="search" placeholder="搜索素材或标签" aria-label="搜索"><kbd>/</kbd></div>
+ <button id="exitTrial" data-icon="left" hidden>返回原选区</button>
+ <button id="mcpPanel" title="外部 Agent 数据授权">MCP</button>
+ <button id="versions" data-icon="history" title="整理记录" aria-label="整理记录"></button>
+ <button id="account" data-icon="user">工作区</button>
+</header>
+<main id="stage" class="talk">
+ <section id="lobby" aria-label="需求对话">
+  <div id="lobbyBar" class="bar"><button id="chatAlbum" data-icon="album">午后静物</button><div class="row"><button id="chatImport" data-icon="upload">添加图片</button><button id="recentChats" data-icon="history" title="这批素材的对话" hidden>最近对话</button><button id="fresh" data-icon="plus" title="沿用当前选区，不带对话和流程">新对话</button></div></div>
+  <div id="scrollTalk">
+   <div id="opening">
+    <div id="printStrip" aria-label="本次素材"></div>
+    <h1>这批素材，想怎么用<span>？</span></h1>
+    <p id="lead"></p>
+    <div id="tryBatch"><button class="primary" id="tryInk" data-icon="right">用插画试一批</button><button class="outline" id="tryPhoto" data-icon="photo">用静物试一批</button></div>
+    <div id="visionStart" hidden></div>
+    <small id="tryHint">本机固定流程 · 不外发，不扣额度</small>
+   </div>
+   <div id="thread" role="log" aria-label="对话记录" aria-live="polite"></div>
+   <div id="chatSlot"></div>
+   <div id="ideas"></div>
+  </div>
+ </section>
+ <aside id="libraryRail"><div class="space"><span id="spaceName"></span><small id="spaceHint"></small></div>
+ <div id="filters"></div><div class="bar label">素材集<button id="add" data-icon="plus" title="导入标注" aria-label="导入标注"></button></div><div id="collections"></div>
+ <div class="label">标签</div><div id="tagIndex"></div>
+ <div class="railbase"><button id="help" data-icon="help">快捷键</button><button id="remove" data-icon="close" hidden>移除素材集</button></div></aside>
+ <section id="library">
+  <div class="bar sub"><div class="row"><button id="album" title="切换素材集"></button><span id="number"></span></div>
+   <div class="row"><button id="pick">多选</button><button id="all">全选</button><input id="zoom" type="range" min="2" max="6" value="3" aria-label="图片大小"><button id="listView" title="列表 / 缩略图" aria-label="切换列表" data-icon="list"></button><button id="addImage" class="outline" data-icon="photo">添加图片</button><button id="import" data-icon="upload" title="导入已有标注">标注</button></div>
+  </div>
+  <div id="batchBar" hidden></div>
+  <div id="surface"><div id="grid"></div><div id="noMatch" hidden>没有匹配的素材 <button id="showAll">清空筛选</button></div></div>
+ </section>
+ <section id="middle" hidden>
+  <div class="bar sub"><div class="row"><button id="return" data-icon="left" aria-label="回到图库"></button><span id="source"></span></div><div class="row"><button id="graphExpand" class="graphExpand" data-icon="expand">看大图</button><button id="resultTab" data-icon="compare">结果</button><button id="expand" data-icon="expand" aria-label="全幅" title="全幅 F"></button></div></div>
+  <div id="graphPanel"><div id="viewport"><div id="graph"></div></div>
+   <div class="bar mapbuttons"><div class="row"><button id="minus" aria-label="缩小">−</button><button id="fit">适应</button><button id="plus" aria-label="放大">＋</button></div><span id="fold"></span></div>
+  </div>
+  <div id="review" hidden>
+   <div id="rail"><div class="bar"><h2 id="heading"></h2><div id="branches" class="row"></div></div><div id="scope" class="row"></div><div id="results"></div></div>
+   <div id="lightbox" hidden></div>
+  </div>
+ </section>
+ <aside id="details"><div id="inspector"></div>
+  <div id="examples" hidden><div class="bar"><b id="stepTitle"></b><button id="undo" data-icon="undo" hidden>撤回</button></div><div id="strip"></div><div id="delta"></div></div>
+  <div id="next"></div>
+ </aside>
+ <div id="ribbon" hidden></div>
+ <section id="dock" aria-label="对当前选择提要求">
+  <div id="transcript" hidden></div><div id="reply" role="status" hidden></div>
+  <div id="activePlan" hidden></div>
+  <div id="chatNotice" role="status" hidden></div>
+  <small id="planning" role="status" hidden></small>
+  <form id="prompt">
+   <div class="row" id="target"></div>
+   <textarea id="ask" rows="1" maxlength="600" aria-label="对所选对象说出需求"></textarea>
+   <button type="button" id="agent" title="本次对话" data-icon="agent" aria-label="当前对话"></button>
+   <button id="provider" type="button" title="切换对话来源">连接 Agent</button>
+   <button type="submit" id="send" data-icon="right" aria-label="发送"></button>
+   <button id="selectMedia" type="button" data-icon="photo">挑素材</button>
+  </form>
+  <small id="disclosure"></small>
+  <div id="shareLine" hidden><button id="contextMode" type="button" aria-haspopup="dialog"></button><span id="sendScope"></span></div>
+ </section>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="bar"><h2 id="modalTitle"></h2><button id="dismiss" data-icon="close" aria-label="关闭"></button></div><div id="body"></div><div id="errors" role="alert"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<template id="loginTemplate"><form id="gate"><p>用启动窗口里的 WEB 凭证进入私人空间。</p><input type="password" id="key" aria-label="工作区凭证" placeholder="粘贴 WEB 凭证" autocomplete="off" required><button class="primary full" id="go">连接工作区</button></form></template>
+<template id="uploadTemplate"><form id="importForm"><label id="drop" for="file"><i data-icon="upload"></i><b id="fileTitle">拖入标注文件，或点击选择</b><small>逐行描述 TXT · GBC / Caption JSONL</small></label><input class="visuallyhidden" id="file" type="file" accept=".jsonl,.txt"><label>素材集名称<input id="name" placeholder="例如：春季产品图" maxlength="60"></label><label>或直接粘贴文字<textarea id="raw" rows="4" placeholder="蓝色杯子靠在窗边。&#10;桌面上放着银色茶匙。"></textarea></label><small>最多 50 项，只导入标注，不上传原图。</small><button class="primary full" id="save">导入</button></form></template>
+<template id="siteTemplate">
+ <section id="entry" aria-label="登录本机暗房">
+  <div class="entryGrid">
+   <div class="negative" aria-hidden="true">
+    <div class="filmLabel"><span>JJRY &nbsp; 35 mm</span><span>07 A</span></div>
+    <div class="still"><i></i></div>
+    <div class="filmLabel"><span>ISO 400</span><span>● &nbsp; DARKROOM</span></div>
+   </div>
+   <div class="entryBox">
+    <div class="wordmark"><i></i>JJRY <span>暗房</span></div>
+    <h1 id="entryTitle">正在连接暗房…</h1><p id="entryHint"></p>
+    <form id="entryForm" hidden>
+     <div id="pilotIdentity" hidden>
+      <label for="username">用户名</label>
+      <div class="passRow"><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required disabled aria-describedby="userHint"></div>
+      <small id="userHint" hidden>3–32 位，以字母或数字开头，可用英文、数字和 . _ -</small>
+      <div id="inviteField" hidden>
+       <label for="invite">邀请码</label>
+       <div class="passRow"><input id="invite" type="password" placeholder="粘贴一次性邀请码" autocomplete="off" required disabled></div>
+      </div>
+     </div>
+     <label for="password">工作区密码</label>
+     <div class="passRow"><input type="password" id="password" name="password" maxlength="128" required aria-describedby="passHint"><button type="button" id="reveal" data-icon="eye" aria-label="显示密码" aria-pressed="false"></button></div>
+     <small id="passHint"></small>
+     <button class="primary full" id="enter"></button>
+     <button type="button" id="switchEntry" hidden class="full link"></button>
+    </form>
+    <div id="authNote" role="status"></div><button id="retryEntry" hidden data-icon="replace">重新连接</button>
+    <div class="localNote" data-icon="lock">仅限本机访问</div>
+   </div>
+  </div>
+ </section>
+ <section id="desk" aria-label="工作台" hidden>
+  <div class="deskGrid">
+   <div class="deskTop">
+    <div class="eyebrow">JJRY &nbsp; / &nbsp; DARKROOM</div>
+    <h1>素材工作台</h1>
+    <p>批量标注图片，逐张核对，再把流程用到下一批。</p>
+    <div class="row"><button id="deskUpload" class="primary" data-icon="plus">添加图片</button><button id="deskImport" data-icon="file">导入标注</button></div>
+   </div>
+   <button id="sampleCard" aria-label="浏览内置示例：午后静物"><span class="prints" aria-hidden="true"><i></i><i></i><i></i></span><span data-icon="photo">浏览示例 · 午后静物</span></button>
+   <section class="recent"><div class="bar"><h2>最近素材集</h2><button id="deskAlbums" data-icon="album">全部素材集</button></div><div id="recentList"></div></section>
+   <section class="services"><div class="bar"><h2>连接</h2><span>按需开启</span></div><div id="links"></div><small id="localState"></small></section>
+  </div>
+ </section>
+</template>
+</body></html>

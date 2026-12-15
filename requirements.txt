@@ -1,0 +1,13 @@
+# Base site (CPython 3.13). KT and GBC are separate, optional integrations.
+fastapi==0.168.1
+starlette==1.10.0
+uvicorn==0.57.0
+pydantic==2.14.4
+httpx==0.29.0
+Pillow==13.0.0
+python-multipart==0.0.34
+
+# Starlette TestClient prefers httpx2; media and the bridge still import httpx.
+httpx2==2.18.1
+# Include the optional stdio bridge SDK in the default install.
+mcp==1.30.0
