@@ -1,0 +1,8 @@
+{
+  "annotations": [
+    {"kind":"image", "text":"社交摄影，窗前的花束。"},
+    {"kind":"entity", "text":"花束"},
+    {"kind":"entity", "text":"逆光"},
+    {"kind":"entity", "text":"水印"}
+  ]
+}

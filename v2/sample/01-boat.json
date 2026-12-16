@@ -1,0 +1,9 @@
+{
+  "annotations": [
+    {"kind":"image", "text":"二次元插画，纸船漂过石桥。"},
+    {"kind":"entity", "text":"纸船"},
+    {"kind":"entity", "text":"纸船"},
+    {"kind":"entity", "text":"石桥，夜景"},
+    {"kind":"entity", "text":"角落水印"}
+  ]
+}

@@ -1,0 +1,15 @@
+.venv/
+.runtime/
+.work/
+.ruff_cache/
+.pytest_cache/
+__pycache__/
+*.pyc
+local.cmd
+web/dist/
+node_modules/
+!web/package.json
+!web/package-lock.json
+!web/tsconfig.json
+!sample/01-boat.json
+!sample/03-flowers.json

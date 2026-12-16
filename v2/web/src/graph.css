@@ -1,0 +1,107 @@
+.gr-view {
+  display: grid; grid-template-columns: minmax(0,1fr) clamp(286px,21.55vw,360px);
+  grid-template-rows: minmax(0,1fr); min-height: 0; height: 100%; font-size: 13px;
+  font-variant-numeric: tabular-nums; background: var(--black);
+}
+.gr-work {display: grid; grid-template-rows: 46px minmax(0,1fr) 35px; min-height: 0}
+.gr-toolbar {padding: 0 14px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--soft)}
+.gr-toolbar > :not(.truncate,.grow) {flex: none}
+.gr-toolbar button.quiet, .gr-scroll button.quiet {font-size: 12px}
+.gr-controls {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  border-top: 1px solid var(--line); background: #17181a; color: var(--soft); padding: 0 13px; font-size: 12px;
+}
+.gr-controls .line {gap: 3px}
+.gr-controls .line span {text-align: center; width: 40px}
+.gr-controls .line svg {width: 12px}
+.gr-controls > span {text-align: right}
+.gr-controls button.quiet {color: var(--orange); font-size: 12px}
+
+/* The two nested grids share the wire SVG's 608 × 240 coordinates. */
+.gr-viewport {
+  display: flex; overflow: auto; padding: 16px; min-height: 0;
+  background: radial-gradient(#2b2d32 1px,transparent 1.3px) center / 20px 20px;
+}
+.gr-map {
+  position: relative; margin: auto; flex: none; display: grid; container-type: inline-size;
+  grid-template: 102fr 36fr 102fr / 176fr 40fr 392fr;
+}
+.gr-map .gr-wires {position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--orange); pointer-events: none}
+.gr-wires path {vector-effect: non-scaling-stroke; stroke-width: 1.8}
+.gr-wires .gr-dim {stroke: #505257}
+.gr-branch {grid-column: 3; display: grid; grid-template-columns: 176fr 40fr 176fr}
+.gr-branch.gr-dim {opacity: .75}
+.gr-branch.gr-dim:is(:hover,:focus-within) {opacity: 1}
+.gr-map .gr-node {
+  --gr-port: #8c8f95;
+  display: flex; flex-direction: column; align-items: stretch; position: relative;
+  gap: clamp(5px,1.24cqw,14px); padding: 0 2cqw; text-align: left; white-space: nowrap;
+  font-size: max(12px,1.91cqw); font-weight: 420; line-height: 1.4; color: var(--fg);
+  background: #212327; border: 1px solid var(--stroke); border-radius: 6px; box-shadow: 0 3px 9px #0003;
+}
+.gr-map .gr-node:hover:enabled {background: #282a2f; border-color: #696b71}
+.gr-map .gr-node[aria-pressed=true] {--gr-port: var(--orange); background: #292422; border-color: var(--orange); color: var(--fg)}
+.gr-input {grid-area: 1 / 1 / -1 / 2; align-self: center; height: 42.5%}
+.gr-output {grid-column: 3}
+.gr-node:not(.gr-input)::before, .gr-node:not(.gr-output)::after {
+  content: ''; position: absolute; top: 50%; width: max(5px,1cqw); aspect-ratio: 1;
+  border-radius: 50%; background: var(--gr-port);
+}
+.gr-node::before {left: -1px; transform: translate(-50%,-50%)}
+.gr-node::after {right: -1px; transform: translate(50%,-50%)}
+.gr-node strong {display: flex; align-items: center; font-size: max(13px,2.13cqw); font-weight: 650}
+.gr-node strong svg {width: 2.56cqw; height: 2.56cqw; margin-right: 1.25cqw; color: var(--orange)}
+.gr-output strong svg {color: var(--green)}
+.gr-output strong span {margin-left: .45cqw}
+.gr-dim .gr-process strong svg {color: var(--soft)}
+.gr-node small {font-size: max(11px,1.76cqw); color: #b3b5ba}
+.gr-compact {display: none}
+@container (width < 570px) {
+  .gr-node .gr-wide {display: none}
+  .gr-compact {display: block}
+}
+@container (width < 380px) {
+  .gr-node strong svg {display: none}
+}
+
+/* Keep the action reachable while long annotations and step lists scroll. */
+.gr-side {display: flex; flex-direction: column; min-height: 0; background: var(--panel); border-left: 1px solid var(--line)}
+.gr-scroll {overflow: auto; padding: 9px 17px 16px; flex: 1}
+.gr-scroll > .line:first-child {min-height: 33px}
+.gr-scroll h2 {font-size: 17px; margin: 3px 0 7px}
+.gr-sub {margin-bottom: 10px; color: var(--soft)}
+.gr-picture {position: relative; margin: auto; overflow: hidden; background: var(--black); border-radius: 5px}
+.gr-picture img {display: block; width: 100%; height: 100%}
+.gr-box {position: absolute; border: 1px solid #28160070; outline: 1px solid #fff7; border-radius: 2px}
+.gr-box b {position: absolute; top: 0; left: 0; max-width: 100%; font-size: 11px; background: #24190be8; color: white; padding: 2px 4px}
+.gr-name.line {margin-top: 6px; gap: 3px}
+.gr-name button.icon {width: 26px}
+.gr-strip {position: relative; display: flex; gap: 4px; border-top: 1px solid var(--line); margin: 11px 0 8px; padding: 10px 0 4px; overflow-x: auto}
+.gr-strip button {padding: 1px; border: 1px solid transparent; width: 36px; height: 36px; flex: none; border-radius: 5px}
+.gr-strip button:is([aria-pressed=true],:hover) {border-color: var(--orange)}
+.gr-strip button:focus-visible {outline-offset: -1px}
+.gr-strip img {width: 100%; height: 100%; object-fit: cover; border-radius: 3px}
+.gr-state {font-size: 12px; color: var(--dim)}
+.gr-state b {color: var(--orange)}
+.gr-state .gr-ready {color: var(--green)}
+.gr-tags {display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px}
+.gr-tags span {padding: 2px 5px; background: #292b2f; font-size: 12px; color: var(--soft); border-radius: 3px}
+.gr-annotations p, .gr-result p {white-space: pre-wrap; margin-top: 6px}
+.gr-annotations small {margin-right: 8px}
+.gr-old {margin-top: 10px; padding: 7px 9px; background: var(--wash); border-radius: 4px}
+.gr-steps {margin-top: 13px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px}
+.gr-steps ol {margin: 4px 0 0; padding-left: 20px; color: var(--soft)}
+.gr-steps li {padding: 2px 0}
+.gr-export {flex: none; padding: 12px 0; margin-inline: 17px; border-top: 1px solid var(--line)}
+.gr-export button {width: 100%; min-height: 38px; color: var(--soft)}
+
+@media (max-width: 930px) {
+  .gr-view {height: auto; grid-template: auto auto / minmax(0,1fr)}
+  .gr-work {grid-template-rows: 46px clamp(246px,50vw,380px) 38px}
+  .gr-side {border-left: 0; border-top: 1px solid var(--line)}
+  .gr-scroll {overflow: visible; flex: auto}
+  .gr-toolbar, .gr-controls {padding-inline: 7px}
+  .gr-toolbar.line {gap: 4px}
+  .gr-viewport {padding: 12px}
+  .gr-controls > span {font-size: 11px}
+}
